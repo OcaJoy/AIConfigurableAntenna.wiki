@@ -2,6 +2,10 @@
 - [Imports](#Imports)
 - [Global Variables](#Global-Variables)
 - [Function Definitions](#Function-Definitions)
+  - [ControlAntenna(modeInput, lengthInput)](ControlAntenna(modeInput,-lengthInput))
+  - [HumanInput()](HumanInput())
+  - [LengthToSteps(lengthInput, conversionValue)](LengthToSteps(lengthInput,-conversionValue))
+  - [WaitForArduino()](WaitForArduino())
 - [Main Program Description](#Main-Program-Description)
 
 ## Imports:
@@ -19,10 +23,16 @@ Contains the value at which baudrate both devices will serially communicate in
 The variable containing the object that opens a serial port at the specified port and baudrate
 
 - `LengthToStepsConversion = 0.01`:  
-The variable that contains the conversion factor of 0.01 centimeters per 1 step of the motor. The targetted absolute length of the antenna inputted is divided by this value to get the amount of steps needed by motor to achieve that length.  
+The variable that contains the conversion factor of 0.01 centimeters per 1 step of the motor. The desired absolute length of the antenna inputted is divided by this value to get the amount of steps needed by motor to achieve that length.  
 
 ## Function Definitions:
-### ControlAntenna
+### `ControlAntenna(modeInput, lengthInput)`
+
+### `HumanInput()`
+
+### `LengthToSteps(lengthInput, conversionValue)`
+
+### `WaitForArduino()`
 
 
 ## Main Program Description:
