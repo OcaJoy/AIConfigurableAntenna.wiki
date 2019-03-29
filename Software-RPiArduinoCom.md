@@ -68,7 +68,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 - **Parameters:** None
 - **Returns:** None
 - **Description:**    
-  This program will check the serial input buffer and will as long as it is empty. The loop only stops when a reply is received from the Arduino. 
+  This program will check the serial input buffer and will loop doing nothing as long as it is empty. The loop only stops when a reply is received from the Arduino. 
 
 # Main Program Description:
 The program begins by creating a `Serial` object named `arduino` at port `"/dev/ttyACM0"` with a baudrate of 115200. After opening up the specified serial port, the program then waits for a reply from Arduino sinaling that it is finished homing and ready to recieve instructions.
