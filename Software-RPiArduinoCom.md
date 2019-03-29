@@ -2,10 +2,10 @@
 - [Imports](#Imports)
 - [Global Variables](#Global-Variables)
 - [Function Definitions](#Function-Definitions)
-  - [ControlAntenna(modeInput, lengthInput)](ControlAntenna(modeInput,-lengthInput))
-  - [HumanInput()](HumanInput())
-  - [LengthToSteps(lengthInput, conversionValue)](LengthToSteps(lengthInput,-conversionValue))
-  - [WaitForArduino()](WaitForArduino())
+  - [ControlAntenna(modeInput, lengthInput)](#ControlAntenna(modeInput,-lengthInput))
+  - [HumanInput()](#HumanInput())
+  - [LengthToSteps(lengthInput, conversionValue)](#LengthToSteps(lengthInput,-conversionValue))
+  - [WaitForArduino()](#WaitForArduino())
 - [Main Program Description](#Main-Program-Description)
 
 ## Imports:
