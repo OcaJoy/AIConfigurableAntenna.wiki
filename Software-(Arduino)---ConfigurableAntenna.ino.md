@@ -25,13 +25,37 @@
 # Function Definitions
 
 ## `EnableMotors(bool state)`
+- **Description:**
+
+- **Parameters:** None
+- **Returns:** None
 
 ## `AntennaHome()`
+- **Description:**
+
+- **Parameters:** None
+- **Returns:** None
 
 ## `antEncoder()`
+- **Description:**
+
+- **Parameters:** None
+- **Returns:** None
 
 ## `refEncoder()`
+- **Description:**
+
+- **Parameters:** None
+- **Returns:** None
 
 ## `StepsCalc(unsigned long freq)`
+- **Description:**
+
+- **Parameters:** None
+- **Returns:** None
 
 ## `MoveMotor(long ReqStep, long StepPin, int DirPin, long Encoder)`
+- **Description:**
+
+- **Parameters:** None
+- **Returns:** None
