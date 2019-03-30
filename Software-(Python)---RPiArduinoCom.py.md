@@ -70,7 +70,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 ## `LengthToSteps(mode, length, conversionValue)`
 - **Description:**  
   This function subtracts the desired absolute length of the antenna with the minimum length of the antenna or the minimum distance of the reflector from the main antenna depending on the mode chosen to get the remaining distance. The remaining distance is then converted into the targeted steps the motor needs to take.  
-This function uses the constant floats MinMainAntennaLength, MinReflectorAntennaDistance, LengthToStepsConversion.
+This function uses the constant floats `MinMainAntennaLength`, `MinReflectorAntennaDistance`, `LengthToStepsConversion`.
 
 - **Parameters:**
   - `mode` (int): Input the desired mode
