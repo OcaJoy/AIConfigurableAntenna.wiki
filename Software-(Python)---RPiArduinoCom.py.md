@@ -51,7 +51,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
     - **3**: Moves both main and reflector antennas to the desired absolute length based on `lengthInput`
     - **4**: Moves only the main antenna to the desired absolute length based on `lengthInput`
     - **5**: Moves only the reflector antenna to the desired absolute length based on `lengthInput` 
-  - `lengthInput` (int/float): Input the desired length integer or float depending on the mode list bellow
+  - `lengthInput` (int/float): Input the desired length integer or float depending on the mode listed below
     - `modeInput = 1`: must input a 0
     - `modeInput = 2`: must input an frequency within 320 MHz to 1.6 GHz (integers only)
     - `modeInput = 3`: must input the desired absolute length of the main antenna within 5.6 - 23 centimeters
@@ -61,7 +61,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 
 ## `HumanInput()`
 - **Description:**  
-  Takes the a human input via keyboard. This function will check if the values inputted for the desired mode and absolute antenna length are in integers or floats and will keep asking the user to enter again until a valid type is inputted. This function then calls for `ControlAntenna(modeInput, lengthInput)` inputting the desired mode to `modeInput` and the desired absolute antenna length or frequency to the `lengthInput`.  
+  Takes a human input via keyboard. This function will check if the values inputted for the desired mode and absolute antenna length are in integers or floats and will keep asking the user to enter again until a valid type is inputted. This function then calls for `ControlAntenna(modeInput, lengthInput)` inputting the desired mode to `modeInput` and the desired absolute antenna length or frequency to the `lengthInput`.  
 
   This function can be removed when human input is not required.
 - **Parameters:** None
