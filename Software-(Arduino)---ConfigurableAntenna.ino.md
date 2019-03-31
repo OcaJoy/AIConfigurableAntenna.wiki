@@ -1,29 +1,53 @@
 **Table of Contents:**
 - [Main Program Description](#Main-Program-Description)
+  - [Setup](#Setup)
+  - [Main Loop](#Main-Loop)
 - [Include](#Include)
 - [Pins](#Pins)
 - [Global Variables](#Global-Variables)
-- [Setup](#Setup)
 - [Function Definitions](#Function-Definitions)
   - [EnableMotors(bool state)](#enablemotorsbool-state) 
   - [AntennaHome()](#antennahome)
   - [antEncoder()](#antencoder)
   - [refEncoder()](#refencoder)
   - [StepsCalc(unsigned long freq)](#stepscalcunsigned-long-freq)
-  - [MoveMotor(long ReqStep, long StepPin, int DirPin, long Encoder)](#movemotorlong-reqstep-long-steppin-int-dirpin-long-encoder)
+  - [MoveMotor(long ReqStep, long StepPin, int DirPin, long Encoder)](#movemotorlong-reqstep-int-steppin-int-dirpin-long-encoder)
 
 # Main Program Description
+## Setup
+Before the main loop of the program begins, the Arduino sets up by determining which of the pins used are inputs and outputs. It then attaches an interrupt to the pins connected to the encoders of the main antennas and reflector antennas. This means that an interrupt will occur when the encoders of the main antennas or the reflector antennas detect a rotation, which will then increment the value that stores how much the motor has rotated in steps. Lastly, the Arduino opens up a serial connection with a baudrate the same as the Raspberry Pi to communicate with it.
+
+## Main Loop
+The main loop always checks the serial input buffer if there is a message from the Raspberry Pi. If there is a message, the instruction from the Raspberry Pi is extracted and broken down into two different variables; One variable contains the mode the Arduino will perform, and the other variable contains the frequency desired or the desired step the motor needs to rotate to. 
+
+The program performs the following depending on the mode inputted:
+  - 1: Home Antennas:  
+Home all antennas.
+  
+  - 2: Move Antennas based on Inputted Frequency:  
+Calculates the steps the motor needs to rotate to and moves the motor to shorten or extend the antenna to the frequency it needs to tune to.
+
+  - 3: Move the Antennas based on the Inputted Length:  
+Moves the main antenna motor to extend the main antenna to the desired length and the reflector antenna motor to increase the distance of the refletor antennas equal to the main antenna length.
+
+  - 4: Moves Only the Main Antenna to the Inputted Length:   
+Moves only the main antenna motor to shorten or extend the main antenna to the desired length. The distance of the reflector antennas remain in their previous distance.
+
+  - 5: Moves Only the Reflector Antenna to the Inputted Distance:  
+Moves only the reflector antenna motor to shortend or increase the reflector antennas to the desired distance. The length of the main antennas remain in their previous length.
+
+For modes 2-5, the Arduino will always check if the inputted frequency or length is within the capability of the Configurable Antenna. If it is within its capability, the Arduino does its task and sends a code of "01" back to the Raspberry Pi that it has completed its task and is ready for another one. If it is not within its capability, it sends an error code to the Raspberry Pi.
 
 # Include
-The program includes the AccelStepper Library that gives the ability to move the motor through the motor drivers.  
+The program includes the AccelStepper Library that gives instructions to the motor driver to move the motor.  
 `# include < AccelStepper.h >`
 
 # Pins
 The value contained is the Arduino Pin Number it is connected to. 
 - `const int antA_PHASE = 19;`: Pin of the main antenna encoder that triggers the interrupt 
-- `const int antB_PHASE = 18;`: Pin of the main anetnna encoder that determines the direction the encoder is revolving
+- `const int antB_PHASE = 18;`: Pin of the main antenna encoder that determines the direction the encoder is revolving in
 - `const int refA_PHASE = 3;`: Pin of the reflector antenna encoder that triggers the interrupt
-- `const int refB_PHASE = 2;`: Pin of the reflector encoder that determiens the direction the encoder is revolving
+- `const int refB_PHASE = 2;`: Pin of the reflector encoder that determines the direction the encoder is revolving in
 - `const int ant_EnaPin = 25;`: Enable pin of the motor driver of the main antenna motor
 - `const int ref_EnaPin = 27;`: Enable pin of the motor driver of the reflector antenna motor
 - `const int ant_StepPin = 29;`: Pin of the motor driver that controls the rotation of the main antenna motor
@@ -40,7 +64,7 @@ The value contained is the Arduino Pin Number it is connected to.
 The minimum frequency that the antenna can extend to (320 MHz)
 
 - `const long freqMAX = 1600000000;`:  
-The maxamium frequency that the antenna can shorten to (1.6 GHz)
+The maximum frequency that the antenna can shorten to (1.6 GHz)
 
 - `const int motorSpeed = 1200;`:  
 The speed of the motor in steps per second (with a 400 stepper motor the speed would be 3 revolutions per second)
@@ -49,7 +73,7 @@ The speed of the motor in steps per second (with a 400 stepper motor the speed w
 Stores the frequency inputted by the user
 
 - `String dataInput;`:  
-Contains the combined data for which mode to use and the target step the moter needs to be at
+Contains the combined data taken from the Raspberry Pi for which mode to use and the desired step the motor needs to be
 
 - `char modeInput;`:  
 Contains the instruction on which mode the Arduino must move the motor in
@@ -61,47 +85,62 @@ Contains the required motor steps the main antenna motor needs to move to reach 
 Contains the required motor steps the reflector antenna motor needs to move to reach the desired length
 
 - `long ant_ENC = 0;`:  
-Contains the main antenna encoder value (Positive Values are CCW & Negative Valeus are CW)
+Contains the main antenna encoder value (Positive values are how many steps the motor has rotated counter-clockwise)
 
 - `long ref_ENC = 0;`:  
-Contains the reflector antenna encoder value (Positive Values are CCW & Negative Valeus are CW)
-
-# Setup
+Contains the reflector antenna encoder value (Positive values are how many steps the motor has rotated counter-clockwise)
 
 # Function Definitions
 
 ## `EnableMotors(bool state)`
-- **Description:**
+- **Description:**  
+Enables or disables both the main antenna and reflector antenna motors depending on the inputted `state`. 
 
-- **Parameters:** None
-- **Returns:** None
+- **Parameters:**
+  - `bool state`: input that determines if both motors are enabled or disabled
+    - `state = 0` - Enables both motors
+    - `state = 1` - Disables both motors
+- **Returns:** void
 
 ## `AntennaHome()`
-- **Description:**
+- **Description:**  
+Moves the main antenna and reflector antennas back to their retracted end position at a lower speed. This function makes use of the inputs of the 4 microswitches: `const int ant1_LimitSwitch`, `const int ant2_LimitSwitch`, `const int ref1_LimitSwitch`, and `const int ref2_LimitSwitch` to check if all the antennas are homed properly.  
+If either one of the main antenna microswitches is not activated after homing, then there is a mistep in the belt system of the main antenna.   
+If either one of the reflector antenna microswitches is not activated after homing, then there is a mistep in the gear system of the reflector antenna.  
+If antennas are homed properly, the function sends a code "02" to the Raspberry Pi.
 
 - **Parameters:** None
-- **Returns:** None
+- **Returns:** void
 
 ## `antEncoder()`
-- **Description:**
+- **Description:**  
+This function is called when the main antenna encoder triggers an interrupt when it detects a step in the motor. It increases the `long ant_ENC` encoder value by 1 when the motor is stepped once counter-clockwise and decreases the value by 1 when motor is stepped once clockwise.
 
 - **Parameters:** None
 - **Returns:** None
 
 ## `refEncoder()`
-- **Description:**
+- **Description:**  
+This function is called when the reflector antenna encoder triggers an interrupt when it detects a step in the motor. It increases the `long ref_ENC` encoder value by 1 when the motor is stepped once counter-clockwise and decreases the value by 1 when motor is stepped once clockwise.
 
 - **Parameters:** None
-- **Returns:** None
+- **Returns:** void
 
 ## `StepsCalc(unsigned long freq)`
-- **Description:**
+- **Description:**  
+Calculates the length the main antennas need to shorten/elongate into based on the frequency inputted by subtracting the main antenna length desired with the main antenna length at minimum frequency.
 
-- **Parameters:** None
-- **Returns:** None
+- **Parameters:**  
+  - `unsigned long freq`: the frequency the antenna has to shorten/elongate into to tune to
+- **Returns:** void
 
-## `MoveMotor(long ReqStep, long StepPin, int DirPin, long Encoder)`
-- **Description:**
+## `MoveMotor(long ReqStep, int StepPin, int DirPin, long Encoder)`
+- **Description:**  
+Moves the specified motor based on the direction and step pin inputed to the desired steps based on the requried steps inputted. The encoder variable is used to check the current position of the antenna to see if it needs to shorten or extend to the required step. 
 
-- **Parameters:** None
-- **Returns:** None
+- **Parameters:**  
+  - `long ReqStep`: the number of steps the motor is required to move
+  - `int StepPin`: the pin of the motor driver that controls the motor 
+  - `int DirPin`: the pin of the motor driver that controls the direction of the motor
+  - `long Encoder`: encoder variable of the desired motor to be moved 
+- **Returns:** void
