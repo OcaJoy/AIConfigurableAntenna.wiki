@@ -15,8 +15,26 @@
 # Main Program Description
 
 # Include
+The program includes the AccelStepper Library that gives the ability to move the motor through the motor drivers.  
+`# include < AccelStepper.h >`
 
 # Pins
+The value contained is the Arduino Pin Number it is connected to. 
+- `const int antA_PHASE = 19;`:
+- `const int antB_PHASE = 18;`:
+- `const int refA_PHASE = 3;`:
+- `const int refB_PHASE = 2;`:
+- `const int ant_EnaPin = 25;`: 
+- `const int ref_EnaPin = 27;`:
+- `const int ant_StepPin = 29;`:
+- `const int ant_DirPin = 31;`:
+- `const int ref_StepPin = 33;`:
+- `const int ref_DirPin = 35;`:
+- `const int ant1_LimitSwitch = 37;`: Switch that activates when 1st Main Antenna is fully retracted
+- `const int ant2_LimitSwitch = 39;`: Switch that activates when 2nd Main Antenna is fully retracted
+- `const int ref1_LimitSwitch = 41;`: Switch that activates when 1st Reflector Antenna is fully retracted
+- `const int ref2_LimitSwitch = 43;`: Switch that activates when 2nd Reflector Antenna is fully retracted
+
 
 # Global Variables
 
