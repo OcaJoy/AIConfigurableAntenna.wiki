@@ -1,5 +1,7 @@
 **Table of Contents:**
 - [Main Program Description](#Main-Program-Description)
+  - [Setup](#Setup)
+  - [Main Loop](#Main-Loop)
 - [Imports](#Imports)
 - [Global Variables](#Global-Variables)
 - [Function Definitions](#Function-Definitions)
@@ -9,12 +11,14 @@
   - [WaitForArduino()](#waitforarduino)
 
 # Main Program Description:
-The program begins by creating a `Serial` object named `arduino` at port `"/dev/ttyACM0"` with a baudrate of 115200. After opening up the specified serial port, the program then waits for a reply from Arduino signaling that it is finished homing and ready to receive instructions.
+## Setup
+The program begins by creating a `Serial` object named `arduino` at port `"/dev/ttyACM0"` with a baudrate of 115200. After opening up the specified serial port, the program gives an instruction to the Arduino to home all its antennas and wait for it to finish before proceeding to its main loop. 
 
-When the Arduino is ready to receive instructions, either the `ControlAntenna (modeInput, lengthInput)` or `HumanInput()` function is used to send a desired input to the Arduino. When using either of the functions, the user is required to input a desired mode and the desired absolute length of the antenna.  
+## Main Loop
+When the Arduino has finish homing, either the `ControlAntenna (modeInput, lengthInput)` or `HumanInput()` function is used to send a desired input to the Arduino. When using either of the functions, the user is required to input a desired mode and the desired absolute length of the antenna.  
 *For more info on the modes available, see the* `modeInput` *parameter of the* [`ControlAntenna(modeInput, lengthInput)`](#controlantennamodeinput-lengthinput) *function*
 
-Once the desired input has been sent, the program waits for a reply from Arduino. The Arduino will then send back data to the Raspberry Pi after it has completed its instruction. The program then reads the reply and determines whether the Arduino successfully performed the instruction or if an error occurred. The program  loops back into asking for another instruction and the cycle continues.   
+Once the desired input has been sent, the program waits for a reply from Arduino. The Arduino will then send back data to the Raspberry Pi after it has completed its instruction. The program then reads the reply and determines whether the Arduino successfully performed the instruction or if an error occurred. The program loops back into asking for another instruction and the cycle continues.   
 
 # Imports:
 Program imports Pyserial to create an object that can serially communicate with the Arduino via USB Cable.  
