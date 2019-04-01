@@ -36,7 +36,8 @@ Moves only the main antenna to the desired length. The distance of the reflector
   - 5: Moves Only the Reflector Antenna to the Inputted Distance:  
 Moves only the reflector antennas to the desired distance. The length of the main antennas remains in their previous length.
 
-For modes 2-5, the Arduino will always check if the inputted frequency or length is within the capability of the Configurable Antenna. If it is within its capability, the Arduino does its task and sends a code of "01" back to the Raspberry Pi that it has completed its task and is ready for another one. If it is not within its capability, it sends an error code to the Raspberry Pi.
+For modes 2-5, the Arduino will always check if the inputted frequency or length is within the capability of the Configurable Antenna. If it is within its capability, the Arduino does its task and sends a code of "01" back to the Raspberry Pi that it has completed its task and is ready for another one. If it is not within its capability, it sends an error code to the Raspberry Pi.  
+*See the* [Communication Code](https://github.com/OcaJoy/AIConfigurableAntenna/wiki/Communication-Codes) *page of the wiki for more information*
 
 # Include
 The program includes the AccelStepper Library that gives instructions to the motor driver to move the motor.  
