@@ -94,7 +94,7 @@ This function uses the constant floats `MinMainAntennaLength`, `MinReflectorAnte
 - **Description:**    
 Gets the reply of the Arduino and depending on the code, the program either continues its loop or the program exits.
 
-For more information on the communication codes sent by the Arduino and what the function will do with it, see [Communication Code](#communication-codes.md) section of the wiki
+For more information on the communication codes sent by the Arduino and what the function will do with it, see [Communication Code](#https://github.com/OcaJoy/AIConfigurableAntenna/wiki/Communication-Codes) section of the wiki
 
 - **Parameters:** None
 - **Returns:** None
