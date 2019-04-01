@@ -9,6 +9,7 @@
   - [HumanInput()](#humaninput)
   - [LengthToSteps(mode, lengthInput, conversionValue)](#lengthtostepsmode-length-conversionvalue)
   - [WaitForArduino()](#waitforarduino)
+  - [CommunicationCode()](#communicationcode)
 
 # Main Program Description:
 ## Setup
@@ -46,7 +47,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 # Function Definitions:
 ## `ControlAntenna(modeInput, lengthInput)`
 - **Description:**  
-  Takes the desired mode and desired absolute antenna length that is inputted in the parameters and sends them to the Arduino; it converts inputs into a string, combines them, and then sends the combined string to the Arduino. 
+Takes the desired mode and desired absolute antenna length that is inputted in the parameters and sends them to the Arduino; it converts inputs into a string, combines them, and then sends the combined string to the Arduino. 
 
 - **Parameters:** 
   - `modeInput` (int): Input an integer from 1-5 to choose the corresponding mode
@@ -65,7 +66,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 
 ## `HumanInput()`
 - **Description:**  
-  Takes a human input via keyboard. This function will check if the values inputted for the desired mode and absolute antenna length are in integers or floats and will keep asking the user to enter again until a valid type is inputted. This function then calls for `ControlAntenna(modeInput, lengthInput)` inputting the desired mode to `modeInput` and the desired absolute antenna length or frequency to the `lengthInput`.  
+Takes a human input via keyboard. This function will check if the values inputted for the desired mode and absolute antenna length are in integers or floats and will keep asking the user to enter again until a valid type is inputted. This function then calls for `ControlAntenna(modeInput, lengthInput)` inputting the desired mode to `modeInput` and the desired absolute antenna length or frequency to the `lengthInput`.  
 
   This function can be removed when human input is not required.
 - **Parameters:** None
@@ -73,7 +74,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 
 ## `LengthToSteps(mode, length, conversionValue)`
 - **Description:**  
-  This function subtracts the desired absolute length of the antenna with the minimum length of the antenna or the minimum distance of the reflector from the main antenna depending on the mode chosen to get the remaining distance. The remaining distance is then converted into the targeted steps the motor needs to take.  
+This function subtracts the desired absolute length of the antenna with the minimum length of the antenna or the minimum distance of the reflector from the main antenna depending on the mode chosen to get the remaining distance. The remaining distance is then converted into the targeted steps the motor needs to take.  
 This function uses the constant floats `MinMainAntennaLength`, `MinReflectorAntennaDistance`, `LengthToStepsConversion`.
 
 - **Parameters:**
@@ -84,7 +85,14 @@ This function uses the constant floats `MinMainAntennaLength`, `MinReflectorAnte
 
 ## `WaitForArduino()`
 - **Description:**    
-  This program will check the serial input buffer and will loop doing nothing as long as it is empty. The loop only stops when a reply is received from the Arduino. 
+  This function will check the serial input buffer and will loop doing nothing as long as it is empty. The loop only stops when a reply is received from the Arduino. 
+
+- **Parameters:** None
+- **Returns:** None
+
+## `CommunicationCode()`
+- **Description:**    
+Gets the reply of the Arduino and depending on the code, the program either continues its loop or the progam exits.
 
 - **Parameters:** None
 - **Returns:** None
