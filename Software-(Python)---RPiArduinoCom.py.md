@@ -51,8 +51,8 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 - **Parameters:** 
   - `modeInput` (int): Input an integer from 1-5 to choose the corresponding mode
     - **1**: Homes both the main and reflector antennas
-    - **2**: Moves both main and reflector antennas to the desired length based on the frequency inputted
-    - **3**: Moves both main and reflector antennas to the desired absolute length based on `lengthInput`
+    - **2**: Moves the main and then the reflector antennas to the desired length based on the frequency inputted
+    - **3**: Moves the main and then the reflector antennas to the desired absolute length based on `lengthInput`
     - **4**: Moves only the main antenna to the desired absolute length based on `lengthInput`
     - **5**: Moves only the reflector antenna to the desired absolute length based on `lengthInput` 
   - `lengthInput` (int/float): Input the desired length integer or float depending on the mode listed below
