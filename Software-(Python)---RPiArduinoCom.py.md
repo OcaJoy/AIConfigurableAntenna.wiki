@@ -75,8 +75,7 @@ Takes a human input via keyboard. This function will check if the values inputte
 
 ## `LengthToSteps(mode, length, conversionValue)`
 - **Description:**  
-This function subtracts the desired absolute length of the antenna with the minimum length of the antenna or the minimum distance of the reflector from the main antenna depending on the mode chosen to get the remaining distance. The remaining distance is then converted into the targeted steps the motor needs to take.  
-This function uses the constant floats `MinMainAntennaLength`, `MinReflectorAntennaDistance`, `LengthToStepsConversion`.
+This function subtracts the desired absolute length of the antenna with the minimum length of the antenna (`MinMainAntennaLength`) or the minimum distance of the reflector from the main antenna (`MinReflectorAntennaDistance`) depending on the mode chosen to get the remaining distance. The remaining distance is then converted into the targeted steps the motor needs to take by dividing it with the constant `LengthToStepsConversion`.  
 
 - **Parameters:**
   - `mode` (int): Input the desired mode
