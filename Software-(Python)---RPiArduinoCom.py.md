@@ -19,7 +19,7 @@ The program begins by creating a `Serial` object named `arduino` at port `"/dev/
 The loop begins by either calling the `ControlAntenna (modeInput, lengthInput)` or  the `HumanInput()` function to send instructions to the Arduino. When using either of the functions, the user is required to input the desired mode and the desired absolute length of the antenna.  
 *For more info on the modes available, see the* `modeInput` *parameter of the* [`ControlAntenna(modeInput, lengthInput)`](#controlantennamodeinput-lengthinput) *function*
 
-Once the desired input has been sent, the program waits for a reply from Arduino. The Arduino will then send back data to the Raspberry Pi after it has completed its instruction. The program then reads the reply and determines whether the Arduino successfully performed the instruction or if an error occurred. The program loops back into asking for another instruction and the cycle continues.   
+Once the desired input has been sent, the program waits for a reply from Arduino. The Arduino will then send back data to the Raspberry Pi after it has completed its instruction. The program then reads the reply and determines whether the Arduino successfully performed the instruction or if an error occurred. The last task in the loop is to clear the output buffer to make sure no unintended data will be sent to the Arduino. The program then loops back into asking for another instruction and the cycle continues.   
 
 # Imports:
 Program imports Pyserial to create an object that can serially communicate with the Arduino via USB Cable.  
