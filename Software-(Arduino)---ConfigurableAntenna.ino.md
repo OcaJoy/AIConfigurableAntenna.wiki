@@ -137,7 +137,8 @@ Calculates the length the main antennas need to shorten/elongate into based on t
 
 ## `MoveMotor(long ReqStep, int StepPin, int DirPin, long Encoder)`
 - **Description:**  
-Moves the specified motor based on the direction and step pin inputted to the desired steps based on the required steps inputted. The encoder variable is used to check the current position of the antenna to see if it needs to shorten or extend to the required step. 
+Moves the specified motor based on the direction and step pin inputted to the desired steps based on the required steps inputted. The encoder variable is used to check the current position of the antenna to see if it needs to shorten or extend to the required step.   
+This function uses commands from the [AccelStepper Library](https://www.airspayce.com/mikem/arduino/AccelStepper/classAccelStepper.html) to send instructions to the motor driver to move the motor.
 
 - **Parameters:**  
   - `long ReqStep`: the number of steps the motor is required to move
