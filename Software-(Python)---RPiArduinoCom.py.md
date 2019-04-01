@@ -14,6 +14,7 @@
 # Main Program Description:
 ## Setup
 The program begins by creating a `Serial` object named `arduino` at port `"/dev/ttyACM0"` with a baudrate of 115200. After opening up the specified serial port, the program waits for the Arduino to finish homing the antennas by waiting for a reply. If the reply received from Arduino not code: 02, the program exits. 
+*See the* [Communication Code](https://github.com/OcaJoy/AIConfigurableAntenna/wiki/Communication-Codes) *section of the wiki, for more information on what each code mean*
 
 ## Main Loop
 The loop begins by either calling the `ControlAntenna (modeInput, lengthInput)` or  the `HumanInput()` function to send instructions to the Arduino. When using either of the functions, the user is required to input the desired mode and the desired absolute length of the antenna.  
