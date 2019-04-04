@@ -51,12 +51,7 @@ Contains the distance of the reflector antenna from the main antenna at its retr
 Takes the desired mode and desired absolute antenna length that is inputted in the parameters and sends them to the Arduino; it converts inputs into a string, combines them, and then sends the combined string to the Arduino. 
 
 - **Parameters:** 
-  - `modeInput` (int): Input an integer from 1-5 to choose the corresponding mode
-    - **1**: Homes both the main and reflector antennas
-    - **2**: Moves the main and then the reflector antennas to the desired length based on the frequency inputted
-    - **3**: Moves the main and then the reflector antennas to the desired absolute length based on `lengthInput`
-    - **4**: Moves only the main antenna to the desired absolute length based on `lengthInput`
-    - **5**: Moves only the reflector antenna to the desired absolute length based on `lengthInput` 
+  - `modeInput` (int): Input an integer from 1-5 to choose the corresponding mode from [[Modes of Operation|Modes-of-Operation]]
   - `lengthInput` (int/float): Input the desired length integer or float depending on the mode listed below
     - `modeInput = 1`: must input a 0
     - `modeInput = 2`: must input an frequency within 320 MHz to 1.6 GHz (integers only)
