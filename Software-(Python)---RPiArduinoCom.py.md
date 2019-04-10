@@ -34,7 +34,8 @@ Contains the serial port to be communicated with by the `Serial` object
 Contains the value at which baudrate both devices will serially communicate in
 
 - `arduino = Serial(port, baudrate)`:  
-The variable containing the object that opens a serial port at the specified port and baudrate
+The variable containing the object that opens a serial port at the specified port and baudrate  
+**It is important that this variable is always named "arduino" as the functions `ControlAntenna(modeInput, lengthInput)`, `HumanInput()`, and `WaitForArduino()` all depend on this variable.**
 
 - `LengthToStepsConversion = 0.01` (float):  
 Contains the conversion factor of 0.01 centimeters per 1 step of the motor. The desired absolute length of the antenna inputted is divided by this value to get the number of steps needed by the motor to achieve that length.  
