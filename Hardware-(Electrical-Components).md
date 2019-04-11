@@ -7,3 +7,5 @@
 ## Encoder
 - [Incremental Photoelectric Rotary Encoder 400 P/R](https://www.dfrobot.com/wiki/index.php/Incremental_Photoelectric_Rotary_Encoder_-_400P/R_SKU:_SEN0230) [SEN0230]
 
+## Power Supply
+- [AC/DC Adadpter - 24VDC 2.5A](https://www.circuittest.com/rpr-2402a5-p5.html) [RPR-2402A5-P5]
