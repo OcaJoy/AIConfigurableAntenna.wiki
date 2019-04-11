@@ -9,3 +9,6 @@
 
 ## Power Supply
 - [AC/DC Adadpter - 24VDC 2.5A](https://www.circuittest.com/rpr-2402a5-p5.html) [RPR-2402A5-P5]
+
+## Receiver 
+- [HackRF One Great Scott Gadgets](https://greatscottgadgets.com/hackrf/one/)
