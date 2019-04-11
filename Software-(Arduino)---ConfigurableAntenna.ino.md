@@ -33,7 +33,10 @@ Moves the main antenna to the desired length and then moves the reflector antenn
   - 4: Moves Only the Main Antenna to the Inputted Length:   
 Moves only the main antenna to the desired length. The distance of the reflector antennas remains in their previous distance.
 
-  - 5: Moves Only the Reflector Antenna to the Inputted Distance:  
+  - 5: Moves Only the Main Antenna Holders to Inputted Distance from Center:
+Moves only the main antenna holders to the desired distance from the center. The distance of the reflector antennas remains in their previous distance.
+
+  - 6: Moves Only the Reflector Antenna to the Inputted Distance:  
 Moves only the reflector antennas to the desired distance. The length of the main antennas remains in their previous length.
 
 For modes 2-5, the Arduino will always check if the inputted frequency or length is within the capability of the Configurable Antenna. If it is within its capability, the Arduino does its task and sends a code of "01" back to the Raspberry Pi that it has completed its task and is ready for another one. If it is not within its capability, it sends an error code to the Raspberry Pi.  
