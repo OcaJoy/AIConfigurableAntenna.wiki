@@ -142,6 +142,9 @@ This function uses commands from the [AccelStepper Library](https://www.airspayc
 
 - **Parameters:**  
   - `long ReqStep`: the number of steps the motor is required to move
+  - `int Motor`: determines which encoder value to use
+    - `Motor = 1`: Uses the Main Antenna Motor Encoder
+    - `Motor = 2`: Uses the Reflector Antenna Motor Encoder
   - `int StepPin`: the pin of the motor driver that controls the motor 
   - `int DirPin`: the pin of the motor driver that controls the direction of the motor
   - `long Encoder`: encoder variable of the desired motor to be moved 
