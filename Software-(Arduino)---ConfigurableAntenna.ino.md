@@ -11,7 +11,7 @@
   - [antEncoder()](#antencoder)
   - [refEncoder()](#refencoder)
   - [StepsCalc(unsigned long freq)](#stepscalcunsigned-long-freq)
-  - [MoveMotor(long ReqStep, int Motor, long StepPin, int DirPin, long Encoder)](#movemotorlong-reqstep-int-motor-int-steppin-int-dirpin-long-encoder)
+  - [MoveMotor(long ReqStep, int Motor, int StepPin, int DirPin, long Encoder)](#movemotorlong-reqstep-int-motor-int-steppin-int-dirpin-long-encoder)
 
 # Main Program Description
 ## Setup
@@ -109,8 +109,8 @@ Enables or disables both the main antenna and reflector antenna motors depending
 ## `AntennaHome()`
 - **Description:**  
 Moves the main antenna and reflector antennas back to their retracted end position at a lower speed. This function makes use of the inputs of the 4 microswitches: `const int ant1_LimitSwitch`, `const int ant2_LimitSwitch`, `const int ref1_LimitSwitch`, and `const int ref2_LimitSwitch` to check if all the antennas are homed properly.  
-If either one of the main antenna microswitches is not activated after homing, then there is a mistep in the belt system of the main antenna.   
-If either one of the reflector antenna microswitches is not activated after homing, then there is a mistep in the gear system of the reflector antenna.  
+If either one of the main antenna microswitches is not activated after homing, then there is a misstep in the belt system of the main antenna.   
+If either one of the reflector antenna microswitches is not activated after homing, then there is a misstep in the gear system of the reflector antenna.  
 If antennas are homed properly, the function sends a code "02" to the Raspberry Pi.
 
 - **Parameters:** None
