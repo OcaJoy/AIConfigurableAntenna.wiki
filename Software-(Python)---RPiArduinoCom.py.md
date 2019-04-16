@@ -73,7 +73,7 @@ Contains the conversion factor of 0.01 centimeters per 1 step of the motor. The 
 Contains the length of the main antenna at its retracted end position in centimeters. When `mode = 3 or 4`, this is subtracted from the input to find the distance left needed for the main antenna motor to travel.
 
     - `MinMainAntennaHolderDistance = 7` (float):  
-Contains the distance of the main antenna holders from the center at its rectracted end position in centimeters. When `mode = 5`, this is subtracted from the input to find the distance left needed for the main antenna motor to travel. 
+Contains the distance of the main antenna holders from the center at its retracted end position in centimeters. When `mode = 5`, this is subtracted from the input to find the distance left needed for the main antenna motor to travel. 
 
     - `MinReflectorAntennaDistance = 4.51` (float):  
 Contains the distance of the reflector antenna from the main antenna at its retracted end position in centimeters. When `mode = 6`, this is subtracted from the input to find the distance left needed for the reflector antenna motor to travel. 
