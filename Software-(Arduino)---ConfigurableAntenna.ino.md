@@ -25,7 +25,7 @@ The program performs the following depending on the mode inputted:
 Home all antennas.
   
   - 2: Move Antennas based on Inputted Frequency:  
-Calculates the steps the motor needs to rotate to and moves the motor to shorten or extend the antenna to the frequency it needs to tune to. The reflector antennas are then moved to a distance equal to the length of the main atnenna.
+Calculates the steps the motor needs to rotate to and moves the motor to shorten or extend the antenna to the frequency it needs to tune to. The reflector antennas are then moved to a distance equal to the length of the main antenna.
 
   - 3: Move the Antennas based on the Inputted Length:  
 Moves the main antenna to the desired length and then moves the reflector antenna to the distance equal to the main antenna length.
