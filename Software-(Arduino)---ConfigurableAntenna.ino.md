@@ -11,7 +11,7 @@
   - [antEncoder()](#antencoder)
   - [refEncoder()](#refencoder)
   - [StepsCalc(unsigned long freq)](#stepscalcunsigned-long-freq)
-  - [MoveMotor(long ReqStep, int Motor, int StepPin, int DirPin, long Encoder)](#movemotorlong-reqstep-int-motor-int-steppin-int-dirpin-long-encoder)
+  - [MoveMotor(long ReqStep, int Motor, int StepPin, int DirPin)](#movemotorlong-reqstep-int-motor-int-steppin-int-dirpin)
 
 # Main Program Description
 ## Setup
@@ -138,7 +138,7 @@ Calculates the length the main antennas need to shorten/elongate into based on t
   - `unsigned long freq`: the frequency the antenna has to shorten/elongate into to tune to
 - **Returns:** void
 
-## `MoveMotor(long ReqStep, int Motor, int StepPin, int DirPin, long Encoder)`
+## `MoveMotor(long ReqStep, int Motor, int StepPin, int DirPin)`
 - **Description:**  
 Moves the specified motor based on the direction and step pin inputted to the desired steps based on the required steps inputted. The encoder variable is used to check the current position of the antenna to see if it needs to shorten or extend to the required step.   
 This function uses commands from the [AccelStepper Library](https://www.airspayce.com/mikem/arduino/AccelStepper/classAccelStepper.html) to send instructions to the motor driver to move the motor.
