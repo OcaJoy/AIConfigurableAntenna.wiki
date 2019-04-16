@@ -7,7 +7,7 @@
 - [Function Definitions](#Function-Definitions)
   - [ControlAntenna(modeInput, lengthInput)](#controlantennamodeinput-lengthinput)
   - [HumanInput()](#humaninput)
-  - [LengthToSteps(mode, lengthInput, conversionValue)](#lengthtostepsmode-length-conversionvalue)
+  - [LengthToSteps(mode, lengthInput)](#lengthtostepsmode-length)
   - [WaitForArduino()](#waitforarduino)
   - [CommunicationCode()](#communicationcode)
 
@@ -69,14 +69,13 @@ Takes a human input via keyboard. This function will check if the values inputte
 - **Parameters:** None
 - **Returns:** None
 
-## `LengthToSteps(mode, length, conversionValue)`
+## `LengthToSteps(mode, length)`
 - **Description:**  
 This function subtracts the desired absolute length of the antenna with the minimum length of the antenna (`MinMainAntennaLength`) or the minimum distance of the reflector from the main antenna (`MinReflectorAntennaDistance`) depending on the mode chosen to get the remaining distance. The remaining distance is then converted into the targeted steps the motor needs to take by dividing it with the constant `LengthToStepsConversion`.  
 
 - **Parameters:**
   - `mode` (int): Input the desired mode
   - `lengthInput` (int / float): Input the desired absolute length of the antenna
-  - `conversionValue` (float):  Uses the set value of `LengthToStepsConversion` to convert the remaining length needed to reach the desired absolute length of the antenna into motor steps
 - **Returns:** `motorSteps` (int) 
 
 ## `WaitForArduino()`
