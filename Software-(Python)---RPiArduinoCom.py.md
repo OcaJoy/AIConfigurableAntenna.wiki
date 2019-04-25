@@ -43,7 +43,7 @@ The variable containing the object that opens a serial port at the specified por
 Takes the desired mode and desired absolute antenna length that is inputted in the parameters and sends them to the Arduino; it converts inputs into a string, combines them, and then sends the combined string to the Arduino. 
 
 - **Parameters:** 
-  - `modeInput` (int): Input an integer from 1-5 to choose the corresponding mode from [[Modes of Operation|Modes-of-Operation]]
+  - `modeInput` (int): Input an integer from 1-6 to choose the corresponding mode from [[Modes of Operation|Modes-of-Operation]]
   - `lengthInput` (int/float): Input the desired length integer or float depending on the mode listed below
     - `modeInput = 1`: must input a 0
     - `modeInput = 2`: must input a frequency within 320 MHz to 1.6 GHz (integers only)
