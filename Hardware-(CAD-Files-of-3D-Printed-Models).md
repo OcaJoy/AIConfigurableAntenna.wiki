@@ -58,7 +58,7 @@ Files can be accessed and downloaded [here](https://github.com/OcaJoy/AIConfigur
 [Microswitch_mount_reflector.STL](https://github.com/OcaJoy/AIConfigurableAntenna/blob/master/docs/source/slt/Microswitch%20Mounts/Microswitch_mount_reflector.STL>) [Holders for Reflector Microswitches] (x2)  
 
 ### **Motor Holders**
-- These are for holding the motors in place
+- These are for holding the motors in place  
 [motor_bracket_3.STL](https://github.com/OcaJoy/AIConfigurableAntenna/blob/master/docs/source/slt/Motor%20Holders/motor_bracket_3.STL) [Main Antenna Motor Holder]  
 [new_motor_mount.STL](https://github.com/OcaJoy/AIConfigurableAntenna/blob/master/docs/source/slt/Motor%20Holders/new_motor_mount.STL) [Reflector Antenna Motor Holder]  
 
