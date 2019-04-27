@@ -48,26 +48,26 @@ The program includes the AccelStepper Library that gives instructions to the mot
 
 # Pins
 The value contained is the Arduino Pin Number it is connected to. 
-- `const int antA_PHASE = 19;`: Pin of the main antenna encoder that triggers the interrupt 
-- `const int antB_PHASE = 18;`: Pin of the main antenna encoder that determines the direction the encoder is revolving in
-- `const int refA_PHASE = 3;`: Pin of the reflector antenna encoder that triggers the interrupt
-- `const int refB_PHASE = 2;`: Pin of the reflector encoder that determines the direction the encoder is revolving in
-- `const int ant_EnaPin = 25;`: Enable pin of the motor driver of the main antenna motor
-- `const int ref_EnaPin = 27;`: Enable pin of the motor driver of the reflector antenna motor
-- `const int ant_StepPin = 29;`: Pin of the motor driver that controls the rotation of the main antenna motor
-- `const int ant_DirPin = 31;`: Pin of the motor driver that controls the rotation direction of the main antenna motor
-- `const int ref_StepPin = 33;`: Pin of the motor driver that controls the rotation of the reflector antenna motor
-- `const int ref_DirPin = 35;`: Pin of the motor driver that controls the rotation direction of the main antenna motor
-- `const int ant1_LimitSwitch = 37;`: Switch that activates when 1st Main Antenna is fully retracted
-- `const int ant2_LimitSwitch = 39;`: Switch that activates when 2nd Main Antenna is fully retracted
-- `const int ref1_LimitSwitch = 41;`: Switch that activates when 1st Reflector Antenna is fully retracted
-- `const int ref2_LimitSwitch = 43;`: Switch that activates when 2nd Reflector Antenna is fully retracted
+- `const int antA_PHASE = 3;`: Pin of the main antenna encoder that triggers the interrupt 
+- `const int antB_PHASE = 30;`: Pin of the main antenna encoder that determines the direction the encoder is revolving in
+- `const int refA_PHASE = 2;`: Pin of the reflector antenna encoder that triggers the interrupt
+- `const int refB_PHASE = 31;`: Pin of the reflector encoder that determines the direction the encoder is revolving in
+- `const int ant_EnaPin = 24;`: Enable pin of the motor driver of the main antenna motor
+- `const int ref_EnaPin = 25;`: Enable pin of the motor driver of the reflector antenna motor
+- `const int ant_StepPin = 26;`: Pin of the motor driver that controls the rotation of the main antenna motor
+- `const int ant_DirPin = 28;`: Pin of the motor driver that controls the rotation direction of the main antenna motor
+- `const int ref_StepPin = 27;`: Pin of the motor driver that controls the rotation of the reflector antenna motor
+- `const int ref_DirPin = 29;`: Pin of the motor driver that controls the rotation direction of the main antenna motor
+- `const int ant1_LimitSwitch = 33;`: Switch that activates when 1st Main Antenna is fully retracted
+- `const int ant2_LimitSwitch = 35;`: Switch that activates when 2nd Main Antenna is fully retracted
+- `const int ref1_LimitSwitch = 37;`: Switch that activates when 1st Reflector Antenna is fully retracted
+- `const int ref2_LimitSwitch = 39;`: Switch that activates when 2nd Reflector Antenna is fully retracted
 
 # Global Variables
-- `const long freqMIN = 320000000;`:  
+- `const long freqMIN = 326000000;`:  
 The minimum frequency that the antenna can extend to (320 MHz)
 
-- `const long freqMAX = 1600000000;`:  
+- `const long freqMAX = 1314000000;`:  
 The maximum frequency that the antenna can shorten to (1.6 GHz)
 
 - `const int motorSpeed = 1200;`:  
