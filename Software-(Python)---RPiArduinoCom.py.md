@@ -46,11 +46,11 @@ Takes the desired mode and desired absolute antenna length that is inputted in t
   - `modeInput` (int): Input an integer from 1-6 to choose the corresponding mode from [[Modes of Operation|Modes-of-Operation]]
   - `lengthInput` (int/float): Input the desired length integer or float depending on the mode listed below
     - `modeInput = 1`: must input a 0
-    - `modeInput = 2`: must input a frequency within 320 MHz to 1.6 GHz (integers only)
-    - `modeInput = 3`: must input the desired absolute length of the main antenna within 5.6 - 23 centimeters
-    - `modeInput = 4`: must input the desired absolute length of the main antenna within 5.6 - 23 centimeters
-    - `modeInput = 5`: must input the desired distance of the main antenna holder from center within 7 - 23 centimeters
-    - `modeInput = 6`: must input the desired absolute distance of the reflector antennas within 4.51 - 24 centimeters
+    - `modeInput = 2`: must input a frequency within 326 MHz to 1.314 GHz (integers only)
+    - `modeInput = 3`: must input the desired absolute length of the main antenna within 5.7 - 23 centimeters
+    - `modeInput = 4`: must input the desired absolute length of the main antenna within 5.7 - 23 centimeters
+    - `modeInput = 5`: must input the desired distance of the main antenna holder from center within 6.7 - 23 centimeters
+    - `modeInput = 6`: must input the desired absolute distance of the reflector antennas within 6.6 - 18.7 centimeters
 - **Returns:** None
 
 ## `HumanInput()`
@@ -69,13 +69,13 @@ This function subtracts the length inputted by either the minimum length of the 
     - `LengthToStepsConversion = 0.01` (float):  
 Contains the conversion factor of 0.01 centimeters per 1 step of the motor. The desired absolute length of the antenna inputted is divided by this value to get the number of steps needed by the motor to achieve that length.  
 
-    - `MinMainAntennaLength = 5.6` (float):  
+    - `MinMainAntennaLength = 5.7` (float):  
 Contains the length of the main antenna at its retracted end position in centimeters. When `mode = 3 or 4`, this is subtracted from the input to find the distance left needed for the main antenna motor to travel.
 
-    - `MinMainAntennaHolderDistance = 7` (float):  
+    - `MinMainAntennaHolderDistance = 6.7` (float):  
 Contains the distance of the main antenna holders from the center at its retracted end position in centimeters. When `mode = 5`, this is subtracted from the input to find the distance left needed for the main antenna motor to travel. 
 
-    - `MinReflectorAntennaDistance = 4.51` (float):  
+    - `MinReflectorAntennaDistance = 6.6` (float):  
 Contains the distance of the reflector antenna from the main antenna at its retracted end position in centimeters. When `mode = 6`, this is subtracted from the input to find the distance left needed for the reflector antenna motor to travel. 
 
 - **Parameters:**
