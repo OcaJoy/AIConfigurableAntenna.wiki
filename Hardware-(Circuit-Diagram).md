@@ -6,20 +6,10 @@
 |    MMA +   | Main Antenna Motor Coil 1 Positive Lead (Green)            |
 |    MMB +   | Main Antenna Motor Coil 2 Positive Lead (Red)              |
 |    MMB -   | Main Antenna Motor Coil 2 Negative Lead (Blue)             |
-|    MMDP    | Main Antenna Motor Driver Power Pin                        |
-|    MMDG    | Main Antenna Motor Driver Ground Pin                       |
-|    MMDE    | Main Antenna Motor Driver Enable Pin                       |
-|    MMDS    | Main Antenna Motor Driver Step Pin                         |
-|    MMDD    | Main Antenna Motor Driver Direction Pin                    |
 |    RMA -   | Reflector Antenna Motor Coil 1 Negative Lead (Black)       |
 |    RMA +   | Reflector Antenna Motor Coil 1 Positive Lead (Greed)       |
 |    RMB +   | Reflector Antenna Motor Coil 2 Positive Lead (Red)         |
 |    RMB -   | Reflector Antenna Motor Coil 2 Negative Lead (Blue)        |
-|    RMDP    | Reflector Antenna Motor Driver Power Pin                   |
-|    RMDG    | Reflector Antenna Motor Driver Ground Pin                  |
-|    RMDE    | Reflector Antenna Motor Driver Enable Pin                  |
-|    RMDS    | Reflector Antenna Motor Driver Step Pin                    |
-|    RMDD    | Reflector Antenna Motor Driver Direction Pin               |
 |    MEP     | Main Antenna Encoder Power Pin (White)                     |
 |    MEA     | Main Antenna Encoder A Pin (Red)                           |
 |    MEB     | Main Antenna Encoder B Pin (Green)                         |
