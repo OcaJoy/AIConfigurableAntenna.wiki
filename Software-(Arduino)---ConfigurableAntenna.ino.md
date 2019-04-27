@@ -70,7 +70,7 @@ The minimum frequency that the antenna can extend to (320 MHz)
 - `const long freqMAX = 1314000000;`:  
 The maximum frequency that the antenna can shorten to (1.6 GHz)
 
-- `const int motorSpeed = 1200;`:  
+- `const int motorSpeed = 1000;`:  
 The speed of the motor in steps per second (with a 400 stepper motor the speed would be 3 revolutions per second)
 
 - `unsigned long frequency;`:  
