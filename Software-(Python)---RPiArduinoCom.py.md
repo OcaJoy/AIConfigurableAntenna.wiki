@@ -50,7 +50,7 @@ Takes the desired mode and desired absolute antenna length that is inputted in t
     - `modeInput = 3`: must input the desired absolute length of the main antenna within 5.7 - 23 centimeters
     - `modeInput = 4`: must input the desired absolute length of the main antenna within 5.7 - 23 centimeters
     - `modeInput = 5`: must input the desired distance of the main antenna holder from center within 6.7 - 23 centimeters
-    - `modeInput = 6`: must input the desired absolute distance of the reflector antennas within 6.6 - 18.7 centimeters
+    - `modeInput = 6`: must input the desired absolute distance of the reflector antennas within 6.6 - 18.2 centimeters
 - **Returns:** None
 
 ## `HumanInput()`
