@@ -11,7 +11,7 @@ The user is required to input the length of a single main antenna between 5.7 - 
 
 - **Modes 4: Move only the Main Antennas to the desired length in centimeters**  
 The Main Antennas extend or retract to the desired length inputted. The distance of the Reflector Antennas remains unchanged.  
-The user is required to input the length of a single main antenna between 6.6 - 18.7 cm.
+The user is required to input the length of a single main antenna between 5.7 - 23 cm.
 
 - **Modes 5: Move only the Main Antenna Holders to the desired distance from the center in centimeters**  
 The Main Antenna Holders extend or retract to the desired length inputted.  
