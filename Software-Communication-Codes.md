@@ -11,10 +11,10 @@ This code is sent when the Arduino successfully moved the main antennas and the 
 This code is sent when the Arduino successfully homed all the antennas
 
 - **03**: ERROR: Misstep in the belt system of the main antennas  
-This code is sent when 1 of the 2 switches that checks if the main antennas are homed is not activated to notify that there is a misstep in the belt system of the main antenna. The Raspberry Pi program exits so that the belt system can be readjusted. 
+This code is sent when 1 of the 2 switches that checks if the main antennas are homed is not activated to notify that there is a misstep in the belt system of the main antenna.
 
 - **04**: ERROR: Misstep in the gear system of the reflector antennas.
-This code is sent when 1 of the 2 switches that check if the reflector antennas are homed is not activated to notify that there is a misstep in the gear system of the reflector antenna. The Raspberry Pi program exits so that the gear system can be readjusted.
+This code is sent when 1 of the 2 switches that check if the reflector antennas are homed is not activated to notify that there is a misstep in the gear system of the reflector antenna. 
 
 - **05**: ERROR: Frequency inputted is not within the capability of antennas.  
 This code is sent to notify that the inputted frequency is not within 320 MHz - 1.6 GHz
