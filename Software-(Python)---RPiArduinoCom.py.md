@@ -17,7 +17,7 @@ The program begins by creating a `Serial` object named `arduino` at port `"/dev/
 *See the* [Communication Code](https://github.com/OcaJoy/AIConfigurableAntenna/wiki/Communication-Codes) *section of the wiki, for more information on what each code mean*
 
 ## Main Loop
-The loop begins by either calling the `ControlAntenna (modeInput, lengthInput)` or  the `HumanInput()` function to send instructions to the Arduino. When using either of the functions, the user is required to input the desired mode and the desired absolute length of the antenna.  
+The loop begins by either calling the `ControlAntenna (modeInput, lengthInput)` or the `HumanInput()` function to send instructions to the Arduino. When using either of the functions, the user is required to input the desired mode and the desired absolute length of the antenna.  
 *For more info on the modes available, see the* [[Modes of Operation|Modes-of-Operation]].
 
 Once the desired input has been sent, the program waits for a reply from Arduino. The Arduino will then send back data to the Raspberry Pi after it has completed its instruction. The program then reads the reply and determines whether the Arduino successfully performed the instruction or if an error occurred. The last task in the loop is to clear the output buffer to make sure no unintended data will be sent to the Arduino. The program then loops back into asking for another instruction and the cycle continues.   
@@ -63,7 +63,7 @@ Takes a human input via keyboard. This function will check if the values inputte
 
 ## `LengthToSteps(mode, length)`
 - **Description:**  
-This function subtracts the length inputted by either the minimum length of the Main Antenna, the minimum distance of the Reflector Antennas, or the minimum distance of the Main Antenna Holders from the center based on the mode inputted. The result is then divided by 0.01 to convert the length desired to the amount of motor steps needed. 
+This function subtracts the length inputted by either the minimum length of the Main Antenna, the minimum distance of the Reflector Antennas, or the minimum distance of the Main Antenna Holders from the center based on the mode inputted. The result is then divided by 0.01 to convert the length desired to the number of motor steps needed. 
 
   This function makes use of these constants internally:  
     - `LengthToStepsConversion = 0.01` (float):  
